@@ -3,6 +3,7 @@ import { useAuth } from "./auth.jsx";
 import AppShell from "./components/AppShell.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import Inicio from "./pages/Inicio.jsx";
 import Articles from "./pages/Articles.jsx";
 import NewArticle from "./pages/NewArticle.jsx";
 import Published from "./pages/Published.jsx";
@@ -18,19 +19,20 @@ import MyComments from "./pages/MyComments.jsx";
 function RequireRole({ roles, children }) {
   const { token, role } = useAuth();
   if (!token) return <Navigate to="/login" replace />;
-  if (!roles.includes(role)) return <Navigate to={role === "admin" ? "/articulos" : "/blog"} replace />;
+  if (!roles.includes(role)) return <Navigate to={role === "admin" ? "/inicio" : "/blog"} replace />;
   return children;
 }
 
 export default function App() {
   const { token, role } = useAuth();
-  const home = token ? (role === "admin" ? "/articulos" : "/blog") : "/login";
+  const home = token ? (role === "admin" ? "/inicio" : "/blog") : "/login";
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Register />} />
       <Route element={<AppShell />}>
         <Route path="/" element={<Navigate to={home} replace />} />
+        <Route path="/inicio" element={<RequireRole roles={["admin"]}><Inicio /></RequireRole>} />
         <Route path="/articulos" element={<RequireRole roles={["admin"]}><Articles /></RequireRole>} />
         <Route path="/articulos/nuevo" element={<RequireRole roles={["admin"]}><NewArticle /></RequireRole>} />
         <Route path="/publicados" element={<RequireRole roles={["admin"]}><Published /></RequireRole>} />

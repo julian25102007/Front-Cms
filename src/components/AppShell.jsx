@@ -3,6 +3,7 @@ import { useAuth } from "../auth.jsx";
 import { Button } from "./ui.jsx";
 
 const ADMIN_LINKS = [
+  { to: "/inicio", label: "Inicio" },
   { to: "/articulos", label: "Artículos" },
   { to: "/articulos/nuevo", label: "Nuevo artículo" },
   { to: "/publicados", label: "Publicados (build)" },
