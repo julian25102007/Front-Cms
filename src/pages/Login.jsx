@@ -1,20 +1,26 @@
 import { useState } from "react";
-import { Navigate } from "react-router-dom";
-import { readClaims } from "../api/client.js";
+import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { Button, Field, Card } from "../components/ui.jsx";
 
 export default function Login() {
   const { token, login } = useAuth();
-  const [value, setValue] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   if (token) return <Navigate to="/" replace />;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const claims = readClaims(value.trim());
-    if (!claims?.sub) return setError("Token mal formado: pega solo el token, sin la palabra Bearer.");
-    login(value);
+    setError("");
+    setBusy(true);
+    try {
+      await login(email.trim(), password);
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+    }
   };
 
   return (
@@ -22,13 +28,16 @@ export default function Login() {
       <form className="auth-card" onSubmit={submit}>
         <div className="brand"><span className="brand-mark">▲</span> Panel CMS</div>
         <Card>
-          <h1 className="card-title">Acceso al panel</h1>
-          <p className="page-sub">Pega tu token JWT para administrar el contenido.</p>
-          <Field label="Token JWT" hint="Genera uno con scripts/make_token.py" error={error}>
-            <textarea className={`input ${error ? "is-error" : ""}`} rows={4} value={value}
-              onChange={(e) => { setValue(e.target.value); setError(""); }} />
+          <h1 className="card-title">Iniciar sesión</h1>
+          <p className="page-sub">Administradores entran al panel; usuarios, a publicaciones y comentarios.</p>
+          <Field label="Correo">
+            <input className="input" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </Field>
-          <Button type="submit" block>Entrar</Button>
+          <Field label="Contraseña" error={error}>
+            <input className="input" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          </Field>
+          <Button type="submit" block disabled={busy}>{busy ? "Entrando…" : "Entrar"}</Button>
+          <p className="page-sub">¿No tienes cuenta? <Link to="/registro">Regístrate</Link></p>
         </Card>
       </form>
     </div>
