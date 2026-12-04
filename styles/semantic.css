@@ -1,0 +1,44 @@
+/* Tokens semánticos: describen intención y referencian primitivos. */
+:root {
+  --color-surface-canvas: var(--color-neutral-900);
+  --color-surface-default: var(--color-neutral-800);
+  --color-surface-sunken: var(--color-neutral-900);
+  --color-border-default: var(--color-neutral-600);
+
+  --color-text-default: var(--color-neutral-50);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-on-primary: var(--color-neutral-0);
+
+  --color-action-primary: var(--color-violet-500);
+  --color-action-primary-hover: var(--color-violet-400);
+  --color-action-accent: var(--color-cyan-400);
+  --color-action-danger: var(--color-red-500);
+
+  --color-status-published: var(--color-green-400);
+  --color-status-draft: var(--color-amber-400);
+  --color-status-scheduled: var(--color-cyan-500);
+  --color-status-error: var(--color-red-500);
+
+  --color-surface-preview: var(--color-neutral-0);
+  --color-text-preview: var(--color-neutral-900);
+  --color-chart-bar: var(--color-cyan-500);
+
+  --shadow-glow-primary: var(--glow-violet);
+  --shadow-glow-accent: var(--glow-cyan);
+  --shadow-glow-surface: var(--glow-soft);
+
+  --space-component-inline: var(--space-3);
+  --space-component-block: var(--space-2);
+  --space-section: var(--space-6);
+
+  --radius-control: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --font-size-body: var(--font-size-200);
+  --font-size-label: var(--font-size-200);
+  --font-size-caption: var(--font-size-100);
+  --font-size-heading-md: var(--font-size-400);
+  --font-size-heading-lg: var(--font-size-600);
+  --font-size-display: var(--font-size-800);
+}

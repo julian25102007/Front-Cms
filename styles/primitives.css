@@ -1,0 +1,45 @@
+/* Primitivos: valores crudos. Solo este archivo contiene hex/rgba. */
+:root {
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f5f3ff;
+  --color-neutral-400: #a5a8c4;
+  --color-neutral-600: #2a2f4a;
+  --color-neutral-800: #1e2238;
+  --color-neutral-900: #0a0c16;
+
+  --color-violet-400: #8a3dff;
+  --color-violet-500: #7000ff;
+  --color-cyan-400: #00f5d4;
+  --color-cyan-500: #00b2ff;
+  --color-magenta-500: #ff007a;
+  --color-green-400: #00ff87;
+  --color-amber-400: #ffb800;
+  --color-red-500: #ff2a5f;
+
+  --glow-violet: 0 0 24px rgba(112, 0, 255, 0.45);
+  --glow-cyan: 0 0 18px rgba(0, 245, 212, 0.45);
+  --glow-soft: 0 0 40px rgba(0, 245, 212, 0.12);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --font-size-100: 12px;
+  --font-size-200: 14px;
+  --font-size-300: 16px;
+  --font-size-400: 18px;
+  --font-size-600: 24px;
+  --font-size-800: 32px;
+
+  --font-family-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
