@@ -36,7 +36,7 @@ export default function App() {
         <Route path="/articulos" element={<RequireRole roles={["admin"]}><Articles /></RequireRole>} />
         <Route path="/articulos/nuevo" element={<RequireRole roles={["admin"]}><NewArticle /></RequireRole>} />
         <Route path="/publicados" element={<RequireRole roles={["admin"]}><Published /></RequireRole>} />
-        <Route path="/plantillas" element={<RequireRole roles={["admin"]}><Templates /></RequireRole>} />
+        <Route path="/plantillas" element={<RequireRole roles={["admin", "usuario"]}><Templates /></RequireRole>} />
         <Route path="/plantillas/editar" element={<RequireRole roles={["admin"]}><TemplateEditor /></RequireRole>} />
         <Route path="/landing" element={<RequireRole roles={["admin"]}><Landing /></RequireRole>} />
         <Route path="/vlogs" element={<RequireRole roles={["admin"]}><Vlogs /></RequireRole>} />

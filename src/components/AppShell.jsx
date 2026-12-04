@@ -14,6 +14,7 @@ const ADMIN_LINKS = [
 ];
 const USER_LINKS = [
   { to: "/blog", label: "Publicaciones" },
+  { to: "/plantillas", label: "Plantillas" },
   { to: "/mis-comentarios", label: "Mis comentarios" },
 ];
 
