@@ -4,27 +4,47 @@ Front del CMS: Vite + React 18 + React Router. Diseño en Figma: `KzNJYI17ApMJX2
 
 ```bash
 npm install
-cp .env.example .env     # VITE_API_URL=http://localhost:8000
+cp .env.example .env     # ajusta las URL de las tres APIs
 npm run dev              # http://localhost:5173
 ```
 
-### Despliegue en Vercel
-1. Importa el proyecto (Vite; build `npm run build`; output `dist`). `vercel.json` ya reescribe las rutas a `index.html`.
-2. Variable de entorno: `VITE_API_URL=https://cms-api.onrender.com` (sin barra final). Es obligatoria: sin ella el panel intenta usar `localhost`.
-3. Redeploy después de cambiarla (las variables `VITE_*` se graban al compilar).
-4. En el backend, `CORS_ORIGINS` debe incluir la URL de Vercel exacta, p. ej. `https://mi-cms.vercel.app`.
+## Tres APIs
 
-Requiere `cms-api` corriendo (`uvicorn cms_api.main:app --reload --port 8000`) y un token: pégalo desde el login de interfaz-api, o genéralo localmente con `python scripts/make_token.py admin` (desde el backend).
+| Variable | Servicio | Puerto local | Usado para |
+|---|---|---|---|
+| `VITE_API_URL` | cms-api | 8000 | Artículos, autores, plantillas, vlogs, landing, build |
+| `VITE_INTERFAZ_API_URL` | interfaz-api | 8001 | Login, registro, categorías, publicaciones y comentarios |
+| `VITE_METRICAS_API_URL` | metricas-api | 8002 | Reportes de métricas |
 
-- Token de **panel** (scope `articles:write`) → rol Admin: Artículos, Nuevo artículo, Publicados, Plantillas, Landing, Vlogs, Métricas.
-- Token de **generador** (`content:read`) → no entra al panel de artículos; el botón "Consultar build" muestra el error 403 esperado.
-- Usuario normal (Publicaciones, Mis comentarios): la interfaz-api aún no existe; se ve con datos de ejemplo al cambiar el rol en `auth.jsx`.
+## Entrar
 
-Estructura:
+- **Admin**: inicia sesión con un correo creado con `scripts/seed_admin.py`. Ve Artículos, Nuevo artículo, Publicados, Plantillas, Landing, Vlogs y Métricas.
+- **Usuario**: se registra en `/registro` (o inicia sesión). Ve Publicaciones y Mis comentarios.
+
+El token se guarda en `sessionStorage`: al cerrar la pestaña hay que volver a entrar.
+
+## Despliegue en Vercel
+
+1. Importa el proyecto (Vite; build `npm run build`; output `dist`). `vercel.json` reescribe las rutas a `index.html`.
+2. Define las tres variables con la URL de cada servicio en Render, sin barra final:
+   - `VITE_API_URL=https://cms-api.onrender.com`
+   - `VITE_INTERFAZ_API_URL=https://interfaz-api.onrender.com`
+   - `VITE_METRICAS_API_URL=https://metricas-api.onrender.com`
+3. Redeploy después de cambiarlas (las `VITE_*` se graban al compilar).
+4. En los tres servicios del backend, `CORS_ORIGINS` debe incluir la URL exacta de Vercel.
+
+## Estructura
+
 ```
 styles/          primitives.css · semantic.css · base.css · components.css
-src/api/         cliente fetch con Bearer e Idempotency-Key
+src/api/         cliente fetch con Bearer e Idempotency-Key (elige servicio con `service`)
 src/components/  ui.jsx (Button, Badge, Field, Card, PageHeader) · AppShell.jsx
 src/pages/       una página por vista de Figma
-src/data/mock.js datos de ejemplo
+src/data/mock.js datos de ejemplo (solo lo que aún no tiene API: editor de HTML)
 ```
+
+## Pendiente
+
+- Editor de HTML de plantillas: la API no devuelve el HTML ni tiene ruta para actualizarlo.
+- Subida de videos de vlogs: falta almacenamiento en S3 (la API solo registra `s3_key`).
+- Vistas de métricas: el blog debe enviar `events/pageview` y `events/heartbeat`.

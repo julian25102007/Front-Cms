@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from "react";
-import { clearToken, getToken, readClaims, setToken } from "./api/client.js";
+import { api, clearToken, getToken, readClaims, setToken } from "./api/client.js";
 
 const AuthContext = createContext(null);
 
@@ -10,11 +10,21 @@ export function AuthProvider({ children }) {
     const claims = token ? readClaims(token) : null;
     const scopes = (claims?.scope || "").split(" ").filter(Boolean);
     const role = scopes.includes("articles:write") ? "admin" : "usuario";
+
+    // interfaz-api emite el JWT con los scopes del rol (ADMIN_SCOPES o USER_SCOPES).
+    const start = async (path, body) => {
+      const data = await api(path, { method: "POST", body, service: "interfaz", auth: false });
+      setToken(data.access_token);
+      setTok(data.access_token);
+      return data.role;
+    };
+
     return {
       token,
       role,
       consumer: claims?.sub || "",
-      login: (t) => { setToken(t); setTok(t); },
+      login: (email, password) => start("/api/v1/auth/login", { email, password }),
+      register: (display_name, email, password) => start("/api/v1/auth/register", { display_name, email, password }),
       logout: () => { clearToken(); setTok(""); },
     };
   }, [token]);

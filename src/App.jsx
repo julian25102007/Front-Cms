@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth.jsx";
 import AppShell from "./components/AppShell.jsx";
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import Articles from "./pages/Articles.jsx";
 import NewArticle from "./pages/NewArticle.jsx";
 import Published from "./pages/Published.jsx";
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/registro" element={<Register />} />
       <Route element={<AppShell />}>
         <Route path="/" element={<Navigate to={home} replace />} />
         <Route path="/articulos" element={<RequireRole roles={["admin"]}><Articles /></RequireRole>} />
