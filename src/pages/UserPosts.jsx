@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { api, newKey } from "../api/client.js";
 import { slugify } from "./NewArticle.jsx";
 import { Badge, Button, Card, Field, PageHeader } from "../components/ui.jsx";
@@ -44,8 +45,8 @@ function Comments({ article }) {
   );
 }
 
-function NewPost({ categories, onDone }) {
-  const [f, setF] = useState({ title: "", slug: "", summary: "", body_markdown: "", category_id: "" });
+function NewPost({ categories, onDone, initial = {} }) {
+  const [f, setF] = useState({ title: "", slug: "", summary: "", body_markdown: "", category_id: "", ...initial });
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -87,7 +88,9 @@ export default function UserPosts() {
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [open, setOpen] = useState(null);
-  const [creating, setCreating] = useState(false);
+  const location = useLocation();
+  const tpl = location.state?.template;
+  const [creating, setCreating] = useState(Boolean(tpl));
   const [note, setNote] = useState("");
   const [err, setErr] = useState("");
   const [reload, setReload] = useState(0);
@@ -120,7 +123,11 @@ export default function UserPosts() {
         actions={<Button onClick={() => { setCreating(!creating); setNote(""); }}>{creating ? "Cancelar" : "Nueva publicación"}</Button>}
       />
       {creating && (
-        <NewPost categories={categories} onDone={(m) => { setCreating(false); setNote(m); setReload((n) => n + 1); }} />
+        <NewPost
+          categories={categories}
+          initial={tpl ? { title: tpl.name, slug: slugify(tpl.name), body_markdown: tpl.html } : {}}
+          onDone={(m) => { setCreating(false); setNote(m); setReload((n) => n + 1); }}
+        />
       )}
       {note && <div className="alert is-ok">{note}</div>}
       <input className="input" placeholder="Buscar por título" value={q} onChange={(e) => setQ(e.target.value)} />
